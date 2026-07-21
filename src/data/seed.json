@@ -1,0 +1,109 @@
+{
+  "_comment": "Illustrative starter dataset. Status-match offers change constantly and vary by region/promo. Treat tiers and edges as a plausible starting web and correct them in the in-app Data Editor as you learn what's actually being matched. `effort`: 1 = instant/automatic match, 5 = requires a status challenge.",
+  "programs": [
+    { "id": "united", "name": "United MileagePlus", "category": "airline" },
+    { "id": "american", "name": "American AAdvantage", "category": "airline" },
+    { "id": "delta", "name": "Delta SkyMiles Medallion", "category": "airline" },
+    { "id": "alaska", "name": "Alaska Mileage Plan", "category": "airline" },
+    { "id": "marriott", "name": "Marriott Bonvoy", "category": "hotel" },
+    { "id": "hilton", "name": "Hilton Honors", "category": "hotel" },
+    { "id": "hyatt", "name": "World of Hyatt", "category": "hotel" },
+    { "id": "ihg", "name": "IHG One Rewards", "category": "hotel" },
+    { "id": "hertz", "name": "Hertz Gold Plus Rewards", "category": "car" },
+    { "id": "avis", "name": "Avis Preferred", "category": "car" },
+    { "id": "national", "name": "National Emerald Club", "category": "car" },
+    { "id": "enterprise", "name": "Enterprise Plus", "category": "car" }
+  ],
+  "statuses": [
+    { "id": "ua-silver", "programId": "united", "name": "Premier Silver", "tier": 1, "earnable": true },
+    { "id": "ua-gold", "programId": "united", "name": "Premier Gold", "tier": 2, "earnable": true },
+    { "id": "ua-platinum", "programId": "united", "name": "Premier Platinum", "tier": 3, "earnable": true },
+    { "id": "ua-1k", "programId": "united", "name": "Premier 1K", "tier": 4, "earnable": false },
+
+    { "id": "aa-gold", "programId": "american", "name": "AAdvantage Gold", "tier": 1, "earnable": true },
+    { "id": "aa-platinum", "programId": "american", "name": "AAdvantage Platinum", "tier": 2, "earnable": true },
+    { "id": "aa-platinum-pro", "programId": "american", "name": "AAdvantage Platinum Pro", "tier": 3, "earnable": true },
+    { "id": "aa-exec-platinum", "programId": "american", "name": "AAdvantage Executive Platinum", "tier": 4, "earnable": false },
+
+    { "id": "dl-silver", "programId": "delta", "name": "Silver Medallion", "tier": 1, "earnable": true },
+    { "id": "dl-gold", "programId": "delta", "name": "Gold Medallion", "tier": 2, "earnable": true },
+    { "id": "dl-platinum", "programId": "delta", "name": "Platinum Medallion", "tier": 3, "earnable": true },
+    { "id": "dl-diamond", "programId": "delta", "name": "Diamond Medallion", "tier": 4, "earnable": false },
+
+    { "id": "as-mvp", "programId": "alaska", "name": "MVP", "tier": 1, "earnable": true },
+    { "id": "as-mvp-gold", "programId": "alaska", "name": "MVP Gold", "tier": 2, "earnable": true },
+    { "id": "as-mvp-gold-75k", "programId": "alaska", "name": "MVP Gold 75K", "tier": 3, "earnable": false },
+
+    { "id": "mar-silver", "programId": "marriott", "name": "Silver Elite", "tier": 1, "earnable": true },
+    { "id": "mar-gold", "programId": "marriott", "name": "Gold Elite", "tier": 2, "earnable": true },
+    { "id": "mar-platinum", "programId": "marriott", "name": "Platinum Elite", "tier": 3, "earnable": true },
+    { "id": "mar-titanium", "programId": "marriott", "name": "Titanium Elite", "tier": 4, "earnable": false },
+    { "id": "mar-ambassador", "programId": "marriott", "name": "Ambassador Elite", "tier": 5, "earnable": false },
+
+    { "id": "hil-silver", "programId": "hilton", "name": "Silver", "tier": 1, "earnable": true },
+    { "id": "hil-gold", "programId": "hilton", "name": "Gold", "tier": 2, "earnable": true },
+    { "id": "hil-diamond", "programId": "hilton", "name": "Diamond", "tier": 3, "earnable": false },
+
+    { "id": "hy-discoverist", "programId": "hyatt", "name": "Discoverist", "tier": 1, "earnable": true },
+    { "id": "hy-explorist", "programId": "hyatt", "name": "Explorist", "tier": 2, "earnable": true },
+    { "id": "hy-globalist", "programId": "hyatt", "name": "Globalist", "tier": 3, "earnable": false },
+
+    { "id": "ihg-silver", "programId": "ihg", "name": "Silver Elite", "tier": 1, "earnable": true },
+    { "id": "ihg-gold", "programId": "ihg", "name": "Gold Elite", "tier": 2, "earnable": true },
+    { "id": "ihg-platinum", "programId": "ihg", "name": "Platinum Elite", "tier": 3, "earnable": true },
+    { "id": "ihg-diamond", "programId": "ihg", "name": "Diamond Elite", "tier": 4, "earnable": false },
+
+    { "id": "hz-gold", "programId": "hertz", "name": "Gold", "tier": 1, "earnable": true },
+    { "id": "hz-five-star", "programId": "hertz", "name": "Five Star", "tier": 2, "earnable": true },
+    { "id": "hz-presidents-circle", "programId": "hertz", "name": "President's Circle", "tier": 3, "earnable": false },
+
+    { "id": "av-preferred", "programId": "avis", "name": "Preferred", "tier": 1, "earnable": true },
+    { "id": "av-preferred-plus", "programId": "avis", "name": "Preferred Plus", "tier": 2, "earnable": true },
+    { "id": "av-presidents-club", "programId": "avis", "name": "President's Club", "tier": 3, "earnable": false },
+
+    { "id": "nat-emerald", "programId": "national", "name": "Emerald Club", "tier": 1, "earnable": true },
+    { "id": "nat-executive", "programId": "national", "name": "Executive", "tier": 2, "earnable": true },
+    { "id": "nat-executive-elite", "programId": "national", "name": "Executive Elite", "tier": 3, "earnable": false },
+
+    { "id": "ent-silver", "programId": "enterprise", "name": "Silver", "tier": 1, "earnable": true },
+    { "id": "ent-gold", "programId": "enterprise", "name": "Gold", "tier": 2, "earnable": true },
+    { "id": "ent-platinum", "programId": "enterprise", "name": "Platinum", "tier": 3, "earnable": true }
+  ],
+  "matches": [
+    { "from": "aa-exec-platinum", "to": "hz-presidents-circle", "effort": 1, "notes": "Top AA elites frequently match to Hertz top tier." },
+    { "from": "aa-exec-platinum", "to": "mar-platinum", "effort": 2, "notes": "Airline-to-hotel match." },
+    { "from": "aa-platinum-pro", "to": "nat-executive", "effort": 1 },
+    { "from": "aa-platinum", "to": "hz-five-star", "effort": 1 },
+
+    { "from": "ua-1k", "to": "mar-platinum", "effort": 3, "notes": "Match may require a short stay challenge." },
+    { "from": "ua-1k", "to": "hz-presidents-circle", "effort": 1 },
+    { "from": "ua-platinum", "to": "nat-executive", "effort": 1 },
+
+    { "from": "dl-diamond", "to": "hil-diamond", "effort": 1, "notes": "Delta/Hilton relationship." },
+    { "from": "dl-diamond", "to": "hz-presidents-circle", "effort": 1 },
+    { "from": "dl-platinum", "to": "av-preferred-plus", "effort": 1 },
+
+    { "from": "as-mvp-gold-75k", "to": "nat-executive", "effort": 1 },
+    { "from": "as-mvp-gold", "to": "hz-five-star", "effort": 1 },
+
+    { "from": "mar-platinum", "to": "hil-diamond", "effort": 2, "notes": "Hotel-to-hotel status match." },
+    { "from": "mar-titanium", "to": "hil-diamond", "effort": 1 },
+    { "from": "mar-titanium", "to": "hy-globalist", "effort": 3, "notes": "Match/challenge between top hotel tiers." },
+    { "from": "mar-platinum", "to": "ihg-platinum", "effort": 2 },
+
+    { "from": "hil-diamond", "to": "hy-globalist", "effort": 3 },
+    { "from": "hil-diamond", "to": "nat-executive", "effort": 1 },
+    { "from": "hil-gold", "to": "ihg-gold", "effort": 2 },
+
+    { "from": "hy-globalist", "to": "av-presidents-club", "effort": 1, "notes": "Hyatt/Avis relationship." },
+    { "from": "hy-explorist", "to": "av-preferred-plus", "effort": 1 },
+
+    { "from": "ihg-platinum", "to": "hil-gold", "effort": 2 },
+
+    { "from": "hz-presidents-circle", "to": "nat-executive-elite", "effort": 2, "notes": "Car-to-car match between top tiers." },
+    { "from": "hz-presidents-circle", "to": "av-presidents-club", "effort": 2 },
+    { "from": "nat-executive", "to": "av-preferred-plus", "effort": 1 },
+    { "from": "nat-executive-elite", "to": "ent-platinum", "effort": 1 },
+    { "from": "av-presidents-club", "to": "ent-platinum", "effort": 1 }
+  ]
+}
