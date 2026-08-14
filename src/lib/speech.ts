@@ -21,8 +21,12 @@ export function isSupported(): boolean {
 }
 
 export function isMuted(): boolean {
-  if (typeof localStorage === "undefined") return false;
-  return localStorage.getItem(STORAGE_KEY) === "true";
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "true";
+  } catch {
+    // localStorage can be absent or throw on access in sandboxed contexts.
+    return false;
+  }
 }
 
 export function setMuted(muted: boolean): void {
