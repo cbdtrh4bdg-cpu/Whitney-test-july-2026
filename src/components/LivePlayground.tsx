@@ -5,6 +5,7 @@ import {
   RESPONSE_LENGTHS,
   kindById,
 } from "../data/attachments";
+import { SCENARIOS, type Scenario } from "../data/scenarios";
 import { estimateTokens, formatTokens, formatUSD } from "../lib/estimate";
 import { useAnimatedValue } from "../hooks/useAnimatedValue";
 import { FlipCounter } from "./FlipCounter";
@@ -33,6 +34,9 @@ export function LivePlayground() {
   const [pickSize, setPickSize] = useState(0);
   const [responseId, setResponseId] = useState("standard");
   const [tierId, setTierId] = useState<TierId>("sonnet");
+  const [turns, setTurns] = useState(1);
+  const [runsPerDay, setRunsPerDay] = useState(100);
+  const [activeScenario, setActiveScenario] = useState<string | null>(null);
 
   const tier = tierById(tierId);
   const response =
@@ -54,60 +58,96 @@ export function LivePlayground() {
 
   const inputCost = (inputTokens / 1_000_000) * tier.inputPerM;
   const outputCost = (outputTokens / 1_000_000) * tier.outputPerM;
-  const total = inputCost + outputCost;
-  const per1000 = total * 1000;
+  const callCost = inputCost + outputCost;
+  const taskCost = callCost * turns;
+  const perDay = taskCost * runsPerDay;
+  const perMonth = perDay * 30;
   const contextPct = Math.min(100, (inputTokens / tier.contextTokens) * 100);
   const rateRatio = Math.round(tier.outputPerM / tier.inputPerM);
 
   const animatedTokens = Math.round(useAnimatedValue(totalTokens));
-  const animatedCost = useAnimatedValue(per1000);
+  const animatedMonth = useAnimatedValue(perMonth);
 
   const activeKind = kindById(pickKind);
   const addAttachment = () => {
+    setActiveScenario(null);
     setAttachments((list) => [
       ...list,
       { uid: uidSeq++, kindId: pickKind, sizeIndex: pickSize },
     ]);
   };
-  const removeAttachment = (uid: number) =>
+  const removeAttachment = (uid: number) => {
+    setActiveScenario(null);
     setAttachments((list) => list.filter((a) => a.uid !== uid));
+  };
+
+  const applyScenario = (s: Scenario) => {
+    setPrompt(s.prompt);
+    setAttachments(
+      s.attachments.map((a) => ({ uid: uidSeq++, ...a })),
+    );
+    setResponseId(s.responseId);
+    setTierId(s.tierId);
+    setTurns(s.turns);
+    setRunsPerDay(s.runsPerDay);
+    setActiveScenario(s.id);
+  };
 
   const reset = () => {
     setPrompt(SAMPLE);
     setAttachments([]);
     setResponseId("standard");
+    setTurns(1);
+    setRunsPerDay(100);
+    setActiveScenario(null);
   };
 
   return (
     <div className="playground">
       <h2 className="section-title">Watch the meter run</h2>
       <p className="section-body">
-        This is the whole idea in motion. Paste a prompt you actually use, attach
-        the kinds of files you&rsquo;d really send, pick how long a reply you
-        expect, and choose a model. The token count and running cost update live —
-        and note that the model&rsquo;s <strong>reply</strong> is billed at a
-        higher rate than what you send in.
+        Start from a real scenario, or build your own: paste a prompt, attach the
+        files you&rsquo;d send, set how long a reply you expect, and how often
+        you&rsquo;d run it. The token count and a projected <strong>monthly</strong>{" "}
+        cost update live.
       </p>
+
+      <div className="scenarios">
+        {SCENARIOS.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            className={`scenario-btn ${activeScenario === s.id ? "active" : ""}`}
+            onClick={() => applyScenario(s)}
+          >
+            <span className="scenario-icon" aria-hidden="true">
+              {s.icon}
+            </span>
+            {s.label}
+          </button>
+        ))}
+      </div>
 
       <div className="ticker">
         <div className="ticker-cell">
-          <span className="ticker-label">Total tokens</span>
+          <span className="ticker-label">Tokens / call</span>
           <FlipCounter
             value={formatTokens(animatedTokens)}
-            ariaLabel={`${formatTokens(totalTokens)} total tokens`}
+            ariaLabel={`${formatTokens(totalTokens)} tokens per call`}
           />
           <span className="ticker-sub">
             {formatTokens(inputTokens)} in · {formatTokens(outputTokens)} out
           </span>
         </div>
-        <div className="ticker-cell">
-          <span className="ticker-label">Cost / 1,000 runs</span>
+        <div className="ticker-cell ticker-cell-hero">
+          <span className="ticker-label">Projected cost / month</span>
           <FlipCounter
-            value={moneyBig(animatedCost)}
-            ariaLabel={`${moneyBig(per1000)} per thousand runs`}
+            value={moneyBig(animatedMonth)}
+            ariaLabel={`${moneyBig(perMonth)} per month`}
           />
           <span className="ticker-sub">
-            {formatUSD(total)} per request · on {tier.name}
+            {formatUSD(taskCost)}/task · {runsPerDay.toLocaleString()} runs/day · on{" "}
+            {tier.name}
           </span>
         </div>
       </div>
@@ -132,13 +172,22 @@ export function LivePlayground() {
           <span className="cost-split-val">{formatUSD(outputCost)}</span>
         </div>
         <div className="cost-split-row cost-split-total">
-          <span className="cost-split-key">Per request</span>
+          <span className="cost-split-key">Per model call</span>
           <span className="cost-split-mid">
             output costs {rateRatio}× more per token
           </span>
-          <span className="cost-split-val">{formatUSD(total)}</span>
+          <span className="cost-split-val">{formatUSD(callCost)}</span>
         </div>
       </div>
+
+      {turns > 1 && (
+        <p className="compound-note">
+          A <strong>{turns}-turn</strong> task re-reads its whole context every
+          turn, so it costs about {turns}× a single call —{" "}
+          <strong>{formatUSD(taskCost)}</strong> per task. (Prompt caching can cut
+          this in practice.)
+        </p>
+      )}
 
       <div className="ctx-meter">
         <div className="ctx-meter-head">
@@ -168,7 +217,10 @@ export function LivePlayground() {
             id="play-input"
             className="token-input"
             value={prompt}
-            onChange={(e) => setPrompt(e.target.value)}
+            onChange={(e) => {
+              setPrompt(e.target.value);
+              setActiveScenario(null);
+            }}
             rows={2}
             spellCheck={false}
             placeholder="Paste a prompt you actually use…"
@@ -253,7 +305,10 @@ export function LivePlayground() {
                 role="radio"
                 aria-checked={r.id === responseId}
                 className={`seg-btn ${r.id === responseId ? "active" : ""}`}
-                onClick={() => setResponseId(r.id)}
+                onClick={() => {
+                  setResponseId(r.id);
+                  setActiveScenario(null);
+                }}
               >
                 {r.label}
                 <span className="seg-sub">~{formatTokens(r.tokens)} tk</span>
@@ -261,6 +316,48 @@ export function LivePlayground() {
             ))}
           </div>
           <span className="field-hint">{response.hint}</span>
+        </div>
+
+        <div className="control-row">
+          <div className="control-group">
+            <label className="field-label" htmlFor="turns-range">
+              Conversation turns: <strong>{turns}</strong>
+            </label>
+            <input
+              id="turns-range"
+              className="range"
+              type="range"
+              min={1}
+              max={30}
+              step={1}
+              value={turns}
+              onChange={(e) => {
+                setTurns(Number(e.target.value));
+                setActiveScenario(null);
+              }}
+            />
+            <span className="field-hint">
+              1 = a single call · higher = an agent that keeps working
+            </span>
+          </div>
+
+          <div className="control-group">
+            <label className="field-label" htmlFor="runs-input">
+              Runs per day
+            </label>
+            <input
+              id="runs-input"
+              className="number-input"
+              type="number"
+              min={0}
+              value={runsPerDay}
+              onChange={(e) => {
+                setRunsPerDay(Math.max(0, Number(e.target.value) || 0));
+                setActiveScenario(null);
+              }}
+            />
+            <span className="field-hint">how often you&rsquo;d run this task</span>
+          </div>
         </div>
 
         <div className="control-group">
@@ -274,7 +371,10 @@ export function LivePlayground() {
                 aria-checked={t.id === tierId}
                 className={`tier-pill ${t.id === tierId ? "active" : ""}`}
                 style={{ ["--accent" as string]: `var(${t.accentVar})` }}
-                onClick={() => setTierId(t.id)}
+                onClick={() => {
+                  setTierId(t.id);
+                  setActiveScenario(null);
+                }}
               >
                 {t.name.replace("Claude ", "")}
               </button>
@@ -288,10 +388,9 @@ export function LivePlayground() {
       </div>
 
       <p className="fine-print">
-        Cost = input tokens × the tier&rsquo;s input rate + your expected reply ×
-        its (higher) output rate, from the illustrative rates shown earlier. Real
-        tokenizers, caching, and your actual reply length will shift the exact
-        number.
+        Monthly cost = per-call cost × turns × runs/day × 30, from the illustrative
+        rates shown earlier. Real tokenizers, prompt caching, and your actual usage
+        will shift the exact number — this is for intuition, not budgeting.
       </p>
     </div>
   );

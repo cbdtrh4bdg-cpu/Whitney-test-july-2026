@@ -54,6 +54,11 @@ export function ModelTiers() {
           </article>
         ))}
       </div>
+      <p className="anchor-note">
+        <span className="anchor-big">1,000K tokens</span> of context ≈ ~750,000
+        words — about <strong>8 average novels</strong> you can hand the model at
+        once.
+      </p>
       <p className="fine-print">
         Representative public list rates, chosen to show how tiers differ — as of
         2026, and rounded. Real prices change and vary by platform.

@@ -1,5 +1,6 @@
 import { MODEL_TIERS } from "../data/models";
 import { costFor, ASSUMED_OUTPUT_TOKENS } from "../lib/estimate";
+import { useInView } from "../hooks/useInView";
 
 // One fixed, realistic job used to compare tiers apples-to-apples:
 // "summarize a ~20-page document and list the risks".
@@ -11,9 +12,12 @@ interface Row {
   accentVar: string;
   perRequest: number;
   per1000: number;
+  perDollar: number;
 }
 
 export function CostCompare() {
+  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.3 });
+
   const rows: Row[] = MODEL_TIERS.map((tier) => {
     const perRequest = costFor(EXAMPLE_INPUT_TOKENS, ASSUMED_OUTPUT_TOKENS, tier);
     return {
@@ -22,6 +26,7 @@ export function CostCompare() {
       accentVar: tier.accentVar,
       perRequest,
       per1000: perRequest * 1000,
+      perDollar: Math.round(1 / perRequest),
     };
   });
   const max = Math.max(...rows.map((r) => r.per1000));
@@ -37,7 +42,12 @@ export function CostCompare() {
         <strong>1,000 times</strong> to make the gap visible.
       </p>
 
-      <div className="bar-chart" role="img" aria-label="Cost per 1,000 requests by model tier">
+      <div
+        className="bar-chart"
+        ref={ref}
+        role="img"
+        aria-label="Cost per 1,000 requests by model tier"
+      >
         {rows.map((r) => (
           <div className="bar-row" key={r.id}>
             <span className="bar-label">{r.name}</span>
@@ -45,7 +55,7 @@ export function CostCompare() {
               <div
                 className="bar-fill"
                 style={{
-                  width: `${(r.per1000 / max) * 100}%`,
+                  width: inView ? `${(r.per1000 / max) * 100}%` : "0%",
                   background: `var(${r.accentVar})`,
                 }}
               />
@@ -53,6 +63,25 @@ export function CostCompare() {
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="dollar-buys">
+        <span className="dollar-buys-lead">What a single $1 buys:</span>
+        <div className="dollar-buys-row">
+          {rows.map((r) => (
+            <div
+              className="dollar-buys-item"
+              key={r.id}
+              style={{ ["--accent" as string]: `var(${r.accentVar})` }}
+            >
+              <span className="dollar-buys-num">≈ {r.perDollar}</span>
+              <span className="dollar-buys-name">
+                on {r.name.replace("Claude ", "")}
+              </span>
+            </div>
+          ))}
+        </div>
+        <span className="dollar-buys-unit">summaries of that document</span>
       </div>
 
       <p className="section-body cost-takeaway">
