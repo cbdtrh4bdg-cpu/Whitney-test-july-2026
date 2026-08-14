@@ -1,27 +1,20 @@
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import { useInView } from "../hooks/useInView";
-import { speak } from "../lib/speech";
 
 interface SectionProps {
   id: string;
-  /** Key point: spoken once when the section scrolls in, and shown as a caption. */
-  narration?: string;
+  /** The one key idea of this section, shown as a bold takeaway up top. */
+  keyPoint?: string;
   className?: string;
   children: ReactNode;
 }
 
 /**
- * A full-width band of the infographic. Fires its narration line (browser TTS,
- * no-op when muted/unsupported) and an entrance animation the first time it
- * scrolls into view. The same line is always shown as a visible "key point"
- * caption so the content lands even when audio is unavailable.
+ * A full-width band of the infographic. Runs an entrance animation the first
+ * time it scrolls into view, and leads with its key takeaway.
  */
-export function Section({ id, narration, className, children }: SectionProps) {
+export function Section({ id, keyPoint, className, children }: SectionProps) {
   const { ref, inView } = useInView<HTMLElement>({ threshold: 0.35 });
-
-  useEffect(() => {
-    if (inView && narration) speak(narration);
-  }, [inView, narration]);
 
   return (
     <section
@@ -30,13 +23,11 @@ export function Section({ id, narration, className, children }: SectionProps) {
       className={`section ${inView ? "in-view" : ""} ${className ?? ""}`}
     >
       <div className="section-inner">
-        {narration && (
-          <p className="key-point">
-            <span className="key-point-icon" aria-hidden="true">
-              🔊
-            </span>
-            <span>{narration}</span>
-          </p>
+        {keyPoint && (
+          <div className="key-point">
+            <span className="key-point-eyebrow">The takeaway</span>
+            <p className="key-point-text">{keyPoint}</p>
+          </div>
         )}
         {children}
       </div>

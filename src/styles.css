@@ -113,7 +113,6 @@ body {
   gap: 8px;
 }
 
-.voice-toggle,
 .theme-toggle {
   display: inline-flex;
   align-items: center;
@@ -122,23 +121,14 @@ body {
   background: var(--surface);
   color: var(--ink);
   border-radius: 999px;
-  padding: 6px 12px;
+  padding: 6px 10px;
   font: inherit;
   font-size: 0.85rem;
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
 }
 
-.theme-toggle {
-  padding: 6px 10px;
-}
-
-.voice-toggle:hover,
 .theme-toggle:hover {
-  border-color: var(--accent);
-}
-
-.voice-toggle[aria-pressed="true"] {
   border-color: var(--accent);
 }
 
@@ -238,22 +228,30 @@ body {
 
 /* ------------------------------ key point ------------------------------- */
 .key-point {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin: 0 0 20px;
-  padding: 10px 14px;
-  border-left: 3px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--ink);
-  max-width: 68ch;
+  margin: 0 0 34px;
+  padding-left: clamp(16px, 3vw, 26px);
+  border-left: 5px solid var(--accent);
 }
 
-.key-point-icon {
-  flex-shrink: 0;
+.key-point-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.key-point-text {
+  margin: 0;
+  font-size: clamp(1.35rem, 3.4vw, 2.05rem);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+  max-width: min(100%, 42ch);
 }
 
 /* -------------------------------- fields -------------------------------- */
@@ -857,9 +855,6 @@ body {
   .bar-row {
     grid-template-columns: 88px 1fr;
     gap: 10px;
-  }
-  .voice-toggle-label {
-    display: none;
   }
   .tier-best {
     min-height: 0;

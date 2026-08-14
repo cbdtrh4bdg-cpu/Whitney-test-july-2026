@@ -14,9 +14,9 @@ AI** from first principles:
    flip-chart ticker rolls the token count and running cost in real time. Pile on
    context and watch the numbers take off.
 
-A short **browser voiceover** (Web Speech API) narrates the key point of each
-section as it scrolls into view, with a mute toggle. There's also a light/dark
-theme toggle; the page otherwise follows your OS theme.
+Each section leads with a bold **takeaway** — its single key idea — so the main
+points land at a glance while scrolling. There's a light/dark theme toggle; the
+page otherwise follows your OS theme.
 
 ## Running it
 
@@ -38,15 +38,13 @@ opening it in a browser — no server needed.
   byte-pair tokenizer can't run in the browser, so tokens are approximated
   (~4 characters each) and cost is `tokens × tier rate`. Everything is labelled
   as an estimate in the UI.
-- `src/lib/speech.ts` — a thin wrapper over the browser's `SpeechSynthesis` API
-  for the voiceover, with a mute preference saved to `localStorage`. It degrades
-  gracefully: on a browser without speech synthesis the on-screen narration text
-  remains.
-- `src/hooks/` — `useInView` (fire narration + entrance animation when a section
-  scrolls into view) and `useAnimatedValue` (ease the ticker figures so big jumps
-  visibly climb; snaps instantly under `prefers-reduced-motion`).
-- `src/components/` — the React UI: the five sections, the `FlipCounter`
-  odometer, and the voiceover / theme controls.
+- `src/data/attachments.ts` — the file types (PDF, spreadsheet, image, …) and
+  reply-length presets the playground uses, with illustrative token estimates.
+- `src/hooks/` — `useInView` (run a section's entrance animation when it scrolls
+  into view) and `useAnimatedValue` (ease the ticker figures so big jumps visibly
+  climb; snaps instantly under `prefers-reduced-motion`).
+- `src/components/` — the React UI: the five sections (each leading with its
+  takeaway), the `FlipCounter` odometer, and the theme toggle.
 
 The colour system uses a colorblind-safe categorical palette (blue / orange /
 aqua for the three tiers), defined as theme-aware CSS custom properties in

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Observe an element and report when it first scrolls into view. Once triggered
- * it stays `true` (used to fire one-shot entrance animations and narration).
+ * it stays `true` (used to fire one-shot entrance animations).
  */
 export function useInView<T extends HTMLElement>(
   options: IntersectionObserverInit = { threshold: 0.4 },
