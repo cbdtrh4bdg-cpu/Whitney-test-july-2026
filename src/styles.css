@@ -358,6 +358,8 @@ body {
 }
 
 .tier-card {
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--border);
   border-top: 3px solid var(--accent);
   border-radius: var(--radius);
@@ -383,15 +385,61 @@ body {
 .tier-best {
   font-size: 0.95rem;
   color: var(--ink-2);
-  margin: 0 0 18px;
-  min-height: 4.5em;
+  margin: 0 0 16px;
+}
+
+.tier-tasks-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin: 0 0 9px;
+}
+
+.tier-tasks {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tier-tasks li {
+  position: relative;
+  padding-left: 24px;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.tier-tasks li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.tier-tasks li::after {
+  content: "✓";
+  position: absolute;
+  left: 3px;
+  top: 0.05em;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent);
 }
 
 .tier-prices {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin: 0;
+  margin: auto 0 0;
 }
 
 .tier-prices div {

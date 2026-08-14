@@ -21,6 +21,8 @@ export interface ModelTier {
   contextTokens: number;
   /** One-line, plain-language description of when you'd reach for it. */
   bestFor: string;
+  /** A few concrete tasks this tier is a good fit for. */
+  sampleTasks: string[];
   /** CSS custom-property name driving this tier's accent color. */
   accentVar: string;
 }
@@ -35,6 +37,11 @@ export const MODEL_TIERS: ModelTier[] = [
     contextTokens: 200_000,
     bestFor:
       "High-volume, well-defined jobs — classification, extraction, quick replies.",
+    sampleTasks: [
+      "Sort and tag support tickets",
+      "Pull fields from thousands of invoices",
+      "Moderate or label user content",
+    ],
     accentVar: "--tier-haiku",
   },
   {
@@ -46,6 +53,11 @@ export const MODEL_TIERS: ModelTier[] = [
     contextTokens: 1_000_000,
     bestFor:
       "The everyday workhorse — coding, analysis, and agents that need real reasoning.",
+    sampleTasks: [
+      "Write and refactor everyday code",
+      "Summarize long documents and meetings",
+      "Run a customer-support assistant",
+    ],
     accentVar: "--tier-sonnet",
   },
   {
@@ -57,6 +69,11 @@ export const MODEL_TIERS: ModelTier[] = [
     contextTokens: 1_000_000,
     bestFor:
       "The hardest problems — long-horizon agents, deep research, tricky refactors.",
+    sampleTasks: [
+      "Refactor across a large codebase",
+      "Multi-step research using tools",
+      "Crack subtle, hard-to-find bugs",
+    ],
     accentVar: "--tier-opus",
   },
 ];

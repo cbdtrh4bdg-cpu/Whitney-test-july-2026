@@ -22,6 +22,12 @@ export function ModelTiers() {
             <span className="tier-kind">{tier.kind}</span>
             <h3 className="tier-name">{tier.name}</h3>
             <p className="tier-best">{tier.bestFor}</p>
+            <p className="tier-tasks-label">Reach for it to…</p>
+            <ul className="tier-tasks">
+              {tier.sampleTasks.map((task) => (
+                <li key={task}>{task}</li>
+              ))}
+            </ul>
             <dl className="tier-prices">
               <div>
                 <dt>Input</dt>
