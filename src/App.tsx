@@ -1,103 +1,72 @@
-import { useEffect, useMemo, useState } from "react";
-import type { Dataset } from "./types";
-import {
-  loadDataset,
-  loadHeld,
-  saveDataset,
-  saveHeld,
-} from "./store/dataset";
-import { claimableNow } from "./engine/recommend";
-import GraphCanvas from "./components/GraphCanvas";
-import MyStatuses from "./components/MyStatuses";
-import Recommendations from "./components/Recommendations";
-import DataEditor from "./components/DataEditor";
+import { useRef } from "react";
+import { Hero } from "./components/Hero";
+import { Section } from "./components/Section";
+import { TokenExplainer } from "./components/TokenExplainer";
+import { ModelTiers } from "./components/ModelTiers";
+import { CostCompare } from "./components/CostCompare";
+import { LivePlayground } from "./components/LivePlayground";
+import { VoiceoverControl } from "./components/VoiceoverControl";
+import { ThemeToggle } from "./components/ThemeToggle";
 
 export default function App() {
-  const [dataset, setDataset] = useState<Dataset>(() => loadDataset());
-  const [held, setHeld] = useState<string[]>(() => loadHeld());
-  const [highlight, setHighlight] = useState<Set<string>>(new Set());
-  const [showEditor, setShowEditor] = useState(false);
+  const startRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => saveDataset(dataset), [dataset]);
-  useEffect(() => saveHeld(held), [held]);
-
-  const heldIds = useMemo(() => new Set(held), [held]);
-
-  // Statuses reachable right now (excludes held) — drives graph highlighting.
-  const reachableIds = useMemo(() => {
-    const claim = claimableNow(dataset, held);
-    return new Set(claim.map((c) => c.status.id));
-  }, [dataset, held]);
-
-  const toggleHeld = (statusId: string) =>
-    setHeld((prev) =>
-      prev.includes(statusId)
-        ? prev.filter((id) => id !== statusId)
-        : [...prev, statusId]
-    );
-
-  const applyDataset = (next: Dataset) => {
-    // Drop any held ids that no longer exist after an edit/import.
-    const ids = new Set(next.statuses.map((s) => s.id));
-    setHeld((prev) => prev.filter((id) => ids.has(id)));
-    setDataset(next);
+  const scrollToStart = () => {
+    startRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <div className="app">
-      <header className="topbar">
-        <div>
-          <h1>Status Match Optimizer</h1>
-          <p className="tagline">
-            Map the web of cross-brand status matches — and find the moves that
-            take you furthest.
-          </p>
+      <div className="topbar">
+        <span className="topbar-title">The real cost of AI</span>
+        <div className="topbar-controls">
+          <VoiceoverControl />
+          <ThemeToggle />
         </div>
-        <button className="toggle-editor" onClick={() => setShowEditor((v) => !v)}>
-          {showEditor ? "Hide data editor" : "Edit match data"}
-        </button>
-      </header>
-
-      <div className="layout">
-        <aside className="sidebar">
-          <MyStatuses
-            dataset={dataset}
-            heldIds={heldIds}
-            onToggleHeld={toggleHeld}
-            onClear={() => setHeld([])}
-          />
-          <Recommendations
-            dataset={dataset}
-            heldIds={heldIds}
-            onHighlight={setHighlight}
-          />
-          <div className="legend">
-            <span><i className="dot airline" /> airline</span>
-            <span><i className="dot hotel" /> hotel</span>
-            <span><i className="dot car" /> car</span>
-            <span><i className="ring held" /> held</span>
-            <span><i className="ring reachable" /> reachable</span>
-          </div>
-        </aside>
-
-        <main className="canvas">
-          <GraphCanvas
-            dataset={dataset}
-            heldIds={heldIds}
-            reachableIds={reachableIds}
-            highlightIds={highlight}
-            onToggleHeld={toggleHeld}
-          />
-        </main>
       </div>
 
-      {showEditor && (
-        <DataEditor
-          dataset={dataset}
-          onChange={applyDataset}
-          onReset={applyDataset}
-        />
-      )}
+      <Hero onStart={scrollToStart} />
+
+      <div ref={startRef} />
+
+      <Section
+        id="tokens"
+        narration="A token is a small chunk of text — roughly four characters. Models read and bill by the token, not the word."
+      >
+        <TokenExplainer />
+      </Section>
+
+      <Section
+        id="models"
+        narration="Models come in tiers. Smaller ones cost a fraction of the frontier models, and for many tasks they're all you need."
+      >
+        <ModelTiers />
+      </Section>
+
+      <Section
+        id="compare"
+        narration="The same prompt on a frontier model can cost about five times the cheapest one. Match the model to the job."
+      >
+        <CostCompare />
+      </Section>
+
+      <Section
+        id="playground"
+        narration="Now drive the meter yourself. As your prompt grows and you attach documents, tokens and cost climb fast."
+      >
+        <LivePlayground />
+      </Section>
+
+      <footer className="footer">
+        <p>
+          The takeaway: AI is cheap for small, everyday jobs and adds up when you
+          feed it lots of context or reach for the biggest model. Knowing where
+          the tokens go is how you keep the value high and the bill low.
+        </p>
+        <p className="fine-print">
+          All figures are illustrative estimates for education, not billing.
+        </p>
+      </footer>
     </div>
   );
 }

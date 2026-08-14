@@ -1,58 +1,59 @@
-# Status Match Optimizer
+# The Real Cost of AI — an interactive infographic
 
-Frequent travelers rack up loyalty status across airlines, hotels, and rental-car companies — and
-one of the easiest ways to get *more* status is the **status match**: hold status in one program,
-and another program will grant you a comparable tier for free. Those matches chain together
-(United Platinum → Hertz President's Circle → a hotel program that matches Hertz → …), forming a
-web that's normally scattered across forums and impossible to see whole.
+A single-page, scroll-driven infographic that teaches the **cost/benefit of using
+AI** from first principles:
 
-This app models that web as a graph and answers two questions:
+1. **What is a token?** — type into a live box and watch your text break into the
+   token chunks a model actually bills for.
+2. **Model tiers** — Haiku, Sonnet, and Opus side by side, with plain-language
+   strengths, context windows, and price-per-million-tokens.
+3. **Same prompt, three price tags** — one realistic job run on each tier, shown
+   as a cost comparison so the ~5× spread between cheapest and frontier is
+   obvious.
+4. **A live meter** — type, attach documents, and switch models while a
+   flip-chart ticker rolls the token count and running cost in real time. Pile on
+   context and watch the numbers take off.
 
-1. **"What can I claim right now?"** — given the statuses you already hold, every status you could
-   match to, ranked by highest tier for the least effort, with the exact chain of matches to get
-   there.
-2. **"Starting fresh, what should I hammer?"** — the single earnable status that cascades furthest,
-   so you know where to spend your effort first.
+A short **browser voiceover** (Web Speech API) narrates the key point of each
+section as it scrolls into view, with a mute toggle. There's also a light/dark
+theme toggle; the page otherwise follows your OS theme.
 
 ## Running it
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # type-check + production build into dist/
-npm run test     # engine unit tests (Vitest)
+npm run dev        # http://localhost:5173
+npm run build      # type-check + production build into dist/
+npm run build:html # single self-contained dist-html/index.html (open directly)
 ```
 
-## Using it
-
-- **My statuses** (left) — search and add the statuses you hold, or click nodes in the graph to
-  toggle them. Held statuses are ringed in amber; everything you can currently match to is ringed
-  in blue.
-- **Recommendations** — switch between *Claim now* and *Best fresh start*. Hover any card to trace
-  its cascade on the graph.
-- **Graph** — nodes are statuses, colored by category (airline / hotel / car) and sized by tier;
-  arrows are match offers. Pan and zoom freely.
-- **Edit match data** (top-right) — add or correct programs, statuses, and matches. Match offers
-  change constantly, so this is where you keep the dataset honest. **Export** the JSON to share the
-  dataset with your partner and **Import** it back on their machine. Everything is saved in your
-  browser (`localStorage`); *Reset to seed* restores the starter data.
+The `build:html` output inlines all JS and CSS into one file that runs by just
+opening it in a browser — no server needed.
 
 ## How it works
 
-- `src/data/seed.json` — the starter dataset. It's **illustrative**: a plausible set of major
-  programs and known-style matches to get you going, not an authoritative or current list. Correct
-  it in the Data Editor as you learn what's actually being matched.
-- `src/types.ts` — the model. A `Status` has a numeric `tier` (higher = better) and an `earnable`
-  flag (whether it's a realistic starting point). A `MatchEdge` has an `effort` from 1 (instant) to
-  5 (requires a challenge).
-- `src/engine/` — the brains, kept independent of the UI and unit-tested:
-  - `graph.ts` runs a least-effort (Dijkstra) traversal over the match edges to find the cheapest
-    path to every reachable status.
-  - `recommend.ts` turns that into the two recommendation views, scoring so that **higher tiers**
-    and **lower effort** both push a recommendation up the list (weights in `DEFAULT_WEIGHTS`).
-- `src/components/` — the React UI (graph via Cytoscape.js, plus the panels).
+- `src/data/models.ts` — the three model tiers and their **illustrative** list
+  prices ($/million tokens) and context windows.
+- `src/lib/estimate.ts` — client-side token and cost estimation. A real
+  byte-pair tokenizer can't run in the browser, so tokens are approximated
+  (~4 characters each) and cost is `tokens × tier rate`. Everything is labelled
+  as an estimate in the UI.
+- `src/lib/speech.ts` — a thin wrapper over the browser's `SpeechSynthesis` API
+  for the voiceover, with a mute preference saved to `localStorage`. It degrades
+  gracefully: on a browser without speech synthesis the on-screen narration text
+  remains.
+- `src/hooks/` — `useInView` (fire narration + entrance animation when a section
+  scrolls into view) and `useAnimatedValue` (ease the ticker figures so big jumps
+  visibly climb; snaps instantly under `prefers-reduced-motion`).
+- `src/components/` — the React UI: the five sections, the `FlipCounter`
+  odometer, and the voiceover / theme controls.
 
-## Notes
+The colour system uses a colorblind-safe categorical palette (blue / orange /
+aqua for the three tiers), defined as theme-aware CSS custom properties in
+`src/styles.css`.
 
-The seed data is a starting point, not travel advice — always confirm a match offer with the
-program directly before counting on it.
+## A note on the numbers
+
+Token counts and dollar figures here are **illustrative estimates for teaching**,
+not a billing tool. Real costs depend on the exact tokenizer, your actual output
+length, prompt caching, and current per-platform pricing.
