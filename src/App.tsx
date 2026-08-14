@@ -52,7 +52,7 @@ export default function App() {
 
       <Section
         id="playground"
-        narration="Now drive the meter yourself. As your prompt grows and you attach documents, tokens and cost climb fast."
+        narration="Now drive the meter yourself. Attach files, pick a reply length, and switch models — the model's reply is billed higher than what you send in."
       >
         <LivePlayground />
       </Section>

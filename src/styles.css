@@ -236,6 +236,26 @@ body {
   margin: 18px 0 0;
 }
 
+/* ------------------------------ key point ------------------------------- */
+.key-point {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 0 0 20px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 68ch;
+}
+
+.key-point-icon {
+  flex-shrink: 0;
+}
+
 /* -------------------------------- fields -------------------------------- */
 .field-label {
   display: block;
@@ -243,6 +263,29 @@ body {
   font-weight: 600;
   color: var(--ink-2);
   margin-bottom: 8px;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.select {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 
 .token-input {
@@ -457,6 +500,71 @@ body {
   color: var(--ink-2);
 }
 
+/* cost split */
+.cost-split {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 6px 16px;
+  margin: 0 0 22px;
+}
+
+.cost-split-row {
+  display: grid;
+  grid-template-columns: minmax(96px, auto) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cost-split-row:last-child {
+  border-bottom: none;
+}
+
+.cost-split-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.cost-split-mid {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cost-split-val {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.cost-split-total {
+  font-size: 1.02rem;
+}
+
+.cost-split-total .cost-split-val {
+  color: var(--accent);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.dot-in {
+  background: var(--tier-sonnet);
+}
+
+.dot-out {
+  background: var(--tier-opus);
+}
+
 /* flip counter */
 .flip-counter {
   display: inline-flex;
@@ -538,15 +646,102 @@ body {
   flex-direction: column;
 }
 
-.attach-row {
+.attach-builder {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
-.attach-count {
-  font-size: 0.85rem;
+.attach-builder .select {
+  flex: 1 1 auto;
+  min-width: 130px;
+}
+
+.attach-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.attach-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: 0.9rem;
+}
+
+.attach-item-name {
+  font-weight: 600;
+}
+
+.attach-item-tk {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.attach-remove {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.attach-remove:hover {
+  color: var(--ink);
+  background: var(--border);
+}
+
+/* segmented control */
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seg-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex: 1 1 96px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.seg-btn:hover {
+  border-color: var(--accent);
+}
+
+.seg-btn.active {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.seg-sub {
+  font-size: 0.72rem;
+  font-weight: 500;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }

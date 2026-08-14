@@ -75,12 +75,6 @@ export function costFor(
 /** A typical assistant reply length, held fixed so input length is the visible driver. */
 export const ASSUMED_OUTPUT_TOKENS = 500;
 
-/** Tokens added when a learner attaches one "document" (~a 5-page PDF). */
-export const DOCUMENT_TOKENS = 3_000;
-
-/** Tokens added when a learner attaches a big "long context" blob (~a short book chapter). */
-export const LONG_CONTEXT_TOKENS = 40_000;
-
 /** Format a dollar amount, keeping small values legible (fractions of a cent). */
 export function formatUSD(amount: number): string {
   if (amount === 0) return "$0.00";

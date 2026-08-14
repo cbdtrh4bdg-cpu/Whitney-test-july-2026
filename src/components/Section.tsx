@@ -4,7 +4,7 @@ import { speak } from "../lib/speech";
 
 interface SectionProps {
   id: string;
-  /** Short narration line spoken once when the section first scrolls into view. */
+  /** Key point: spoken once when the section scrolls in, and shown as a caption. */
   narration?: string;
   className?: string;
   children: ReactNode;
@@ -13,7 +13,8 @@ interface SectionProps {
 /**
  * A full-width band of the infographic. Fires its narration line (browser TTS,
  * no-op when muted/unsupported) and an entrance animation the first time it
- * scrolls into view.
+ * scrolls into view. The same line is always shown as a visible "key point"
+ * caption so the content lands even when audio is unavailable.
  */
 export function Section({ id, narration, className, children }: SectionProps) {
   const { ref, inView } = useInView<HTMLElement>({ threshold: 0.35 });
@@ -28,7 +29,17 @@ export function Section({ id, narration, className, children }: SectionProps) {
       ref={ref}
       className={`section ${inView ? "in-view" : ""} ${className ?? ""}`}
     >
-      <div className="section-inner">{children}</div>
+      <div className="section-inner">
+        {narration && (
+          <p className="key-point">
+            <span className="key-point-icon" aria-hidden="true">
+              🔊
+            </span>
+            <span>{narration}</span>
+          </p>
+        )}
+        {children}
+      </div>
     </section>
   );
 }
